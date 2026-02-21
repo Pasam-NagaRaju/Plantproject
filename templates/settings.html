@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Settings{% endblock %}
+{% block content %}
+<h2 class="mb-4"><i class="bi bi-gear me-2"></i>Settings</h2>
+<div class="card bg-dark border-success" style="max-width: 480px">
+    <div class="card-body">
+        <form method="post">
+            <div class="mb-3">
+                <label class="form-label">Theme</label>
+                <select name="theme" class="form-select bg-dark text-light border-secondary">
+                    <option value="dark" {{ 'selected' if opts.theme == 'dark' }}>Dark</option>
+                    <option value="light" {{ 'selected' if opts.theme == 'light' }}>Light</option>
+                </select>
+            </div>
+            <div class="mb-4">
+                <div class="form-check">
+                    <input type="checkbox" name="notifications" class="form-check-input" id="notif" {{ 'checked' if opts.notifications }}>
+                    <label class="form-check-label" for="notif">Email notifications for tips</label>
+                </div>
+            </div>
+            <button type="submit" class="btn btn-success">Save Settings</button>
+        </form>
+    </div>
+</div>
+{% endblock %}

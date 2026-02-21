@@ -1,0 +1,22 @@
+/* PlantCare AI - Bootstrap 5 overrides */
+:root {
+  --bs-body-bg: #1a1a1a;
+  --bs-body-color: #e8e8e8;
+}
+
+body { background: #0d1b12 !important; }
+.card.bg-dark { background: #142a1c !important; }
+.border-success { border-color: #2ea043 !important; }
+.text-success { color: #3dd984 !important; }
+.btn-success { background: #2ea043; border-color: #2ea043; }
+.btn-success:hover { background: #238636; border-color: #238636; }
+
+.form-control.bg-dark:focus, .form-select.bg-dark:focus {
+  border-color: #2ea043;
+  box-shadow: 0 0 0 0.25rem rgba(46, 160, 67, 0.25);
+}
+
+.dropdown-menu-dark { background: #142a1a; }
+.alert-success { background: rgba(46, 160, 67, 0.2); border-color: #2ea043; }
+.alert-danger { background: rgba(248, 81, 73, 0.2); border-color: #f85149; }
+.alert-warning { background: rgba(210, 153, 34, 0.2); border-color: #d29922; }

@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Register{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-5">
+        <div class="card bg-dark border-success">
+            <div class="card-body p-4">
+                <h4 class="card-title text-success mb-4"><i class="bi bi-person-plus me-2"></i>Create Account</h4>
+                <form method="post">
+                    <div class="mb-3">
+                        <label class="form-label">Username</label>
+                        <input type="text" name="username" class="form-control bg-dark text-light border-secondary" placeholder="Min 3 characters" required minlength="3">
+                    </div>
+                    <div class="mb-4">
+                        <label class="form-label">Password</label>
+                        <input type="password" name="password" class="form-control bg-dark text-light border-secondary" placeholder="Min 4 characters" required minlength="4">
+                    </div>
+                    <button type="submit" class="btn btn-success w-100">Register</button>
+                </form>
+                <a href="{{ url_for('login') }}" class="text-success small d-block mt-3">Already have an account? Login</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

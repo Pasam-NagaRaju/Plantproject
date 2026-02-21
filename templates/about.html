@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}About{% endblock %}
+{% block content %}
+<h2 class="mb-4">About PlantCare AI</h2>
+<div class="card bg-dark border-success mb-3">
+    <div class="card-body">
+        <h5>Mission</h5>
+        <p class="text-muted mb-0">PlantCare AI uses MobileNetV2 transfer learning on the New Plant Diseases Dataset (87K+ images, 38 classes) to classify plant diseases with remedies and pesticide recommendations.</p>
+    </div>
+</div>
+<div class="card bg-dark border-secondary">
+    <div class="card-body">
+        <h5>Technology</h5>
+        <ul class="mb-0">Flask · TensorFlow/Keras · MobileNetV2 · Bootstrap 5 · SQLite</ul>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block title %}Analysis Complete{% endblock %}
+{% block content %}
+<h2 class="mb-2">Analysis Complete</h2>
+<p class="text-muted mb-3">Here's what we found</p>
+{% if results and results[0].demo_mode %}
+<p class="alert alert-warning py-2 small"><i class="bi bi-exclamation-triangle me-1"></i>Demo mode — Add mobilenetv2_best.keras for AI predictions</p>
+{% endif %}
+
+<div class="row g-4">
+    <div class="col-md-5">
+        <div class="card bg-dark border-secondary">
+            <div class="card-header text-uppercase small text-muted">Uploaded Image</div>
+            <img src="{{ url_for('uploaded_file', filename=image_filename) }}" class="card-img-bottom" alt="Leaf">
+        </div>
+    </div>
+    <div class="col-md-7">
+        <div class="card bg-dark {% if results and results[0].is_healthy %}border-success{% else %}border-danger{% endif %}">
+            {% if results %}
+            {% set r = results[0] %}
+            <div class="card-header {% if r.is_healthy %}bg-success{% else %}bg-danger{% endif %} text-white fw-bold">
+                {% if r.is_healthy %}<i class="bi bi-check-circle me-2"></i>HEALTHY PLANT{% else %}<i class="bi bi-x-circle me-2"></i>A DISEASE DETECTED!{% endif %}
+            </div>
+            <div class="card-body">
+                <p class="mb-1"><span class="text-muted small">PLANT TYPE</span><br>{{ r.plant_type }}</p>
+                <p class="mb-3"><span class="text-muted small">{% if r.is_healthy %}CONDITION{% else %}DISEASE TYPE{% endif %}</span><br>
+                    <span class="{% if r.is_healthy %}text-success{% else %}text-danger{% endif %} fw-bold">{{ r.disease }}</span></p>
+                <div class="alert {% if r.is_healthy %}alert-success{% else %}alert-danger{% endif %} py-3">
+                    <h6>{% if r.is_healthy %}<i class="bi bi-flower2 me-1"></i>Keep Your Plant Healthy{% else %}<i class="bi bi-exclamation-triangle me-1"></i>Recommended Actions{% endif %}</h6>
+                    <ul class="mb-0 ps-3">
+                        {% for tip in (r.healthy_tips if r.is_healthy else r.remedies) %}
+                        <li>{{ tip }}</li>
+                        {% endfor %}
+                    </ul>
+                    {% if not r.is_healthy and r.pesticides %}
+                    <hr>
+                    <strong>Pesticides / Fungicides:</strong> {{ r.pesticides | join(' · ') }}
+                    {% endif %}
+                </div>
+            </div>
+            {% else %}
+            <div class="card-body">
+                <div class="alert alert-warning">Model not loaded. Add mobilenetv2_best.keras to enable AI.</div>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<div class="mt-4">
+    <a href="{{ url_for('upload') }}" class="btn btn-success"><i class="bi bi-flower2 me-1"></i>Analyze Another</a>
+    <a href="{{ url_for('history') }}" class="btn btn-outline-secondary ms-2">View History</a>
+    <a href="{{ url_for('home') }}" class="btn btn-outline-secondary ms-2">Back to Home</a>
+</div>
+{% endblock %}

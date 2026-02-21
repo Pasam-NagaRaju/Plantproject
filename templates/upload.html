@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}Upload{% endblock %}
+{% block content %}
+<h2 class="mb-4"><i class="bi bi-cloud-upload me-2"></i>Upload Leaf Image</h2>
+<p class="text-muted mb-4">Select a clear image of a plant leaf. PNG, JPG, WEBP (max 16MB)</p>
+
+<form method="post" enctype="multipart/form-data">
+    <div class="card bg-dark border-success mb-3" id="dropZone" style="cursor:pointer;min-height:200px" onclick="document.getElementById('fileInput').click()">
+        <div class="card-body d-flex flex-column align-items-center justify-content-center" id="placeholder">
+            <i class="bi bi-cloud-arrow-up display-4 text-muted mb-2"></i>
+            <p class="mb-1">Drag & drop or <strong>click to browse</strong></p>
+            <small class="text-muted">PNG, JPG, WEBP · Max 16MB</small>
+        </div>
+        <div id="preview" class="card-body text-center" style="display:none">
+            <img id="previewImg" src="" alt="Preview" class="img-fluid rounded mb-2" style="max-height:180px">
+            <p class="mb-0 small" id="previewName"></p>
+        </div>
+        <input type="file" name="file" id="fileInput" accept="image/*" required class="d-none">
+    </div>
+    <button type="submit" class="btn btn-success" id="submitBtn" disabled>Analyze Image</button>
+</form>
+
+{% if not model_available %}
+<p class="mt-3 text-warning small"><i class="bi bi-info-circle me-1"></i>Demo mode active. Add mobilenetv2_best.keras for AI predictions.</p>
+{% endif %}
+
+<script>
+(function(){
+    const dz=document.getElementById('dropZone'), inp=document.getElementById('fileInput'),
+        ph=document.getElementById('placeholder'), pv=document.getElementById('preview'),
+        img=document.getElementById('previewImg'), nam=document.getElementById('previewName'),
+        btn=document.getElementById('submitBtn');
+    function show(f){ if(!f?.type?.startsWith('image/'))return;
+        const r=new FileReader(); r.onload=e=>{ img.src=e.target.result; nam.textContent=f.name; ph.style.display='none'; pv.style.display='block'; btn.disabled=false };
+        r.readAsDataURL(f);
+    }
+    inp.onchange=()=>inp.files[0]&&show(inp.files[0]);
+    dz.ondragover=e=>{e.preventDefault();dz.classList.add('border-primary')};
+    dz.ondragleave=()=>dz.classList.remove('border-primary');
+    dz.ondrop=e=>{e.preventDefault();dz.classList.remove('border-primary');e.dataTransfer.files[0]&&show(e.dataTransfer.files[0]);inp.files=e.dataTransfer.files};
+})();
+</script>
+{% endblock %}
